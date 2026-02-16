@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task3-deployment
+  namespace: t3
+  labels:
+    app: task3
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: task3
+  template:
+    metadata:
+      labels:
+        app: task3
+    spec:
+      containers:
+      - name: task3-container
+        image: annajiju/task1:latest   
+        ports:
+        - containerPort: 5000          
